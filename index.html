@@ -2,8 +2,8 @@
 <title>ECO Emaús</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f6feb">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#f3f6fa;--card:#fff;--text:#12202f;--muted:#566474;--line:#dbe3ec}
-@media (prefers-color-scheme:dark){:root{--bg:#08121f;--card:#0e2038;--text:#e8eef6;--muted:#9fb0c4;--line:#1d3454}}
+:root{--bg:#f3f6fa;--text:#12202f;--muted:#566474}
+@media (prefers-color-scheme:dark){:root{--bg:#08121f;--text:#e8eef6;--muted:#9fb0c4}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
 padding:24px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px))}
 main{max-width:440px;width:100%;margin:0 auto}h1{font-size:2.4rem;letter-spacing:.2em;text-align:center;margin:0;color:#1f6feb}
@@ -11,7 +11,18 @@ p.s{text-align:center;color:var(--muted);margin:6px 0 28px}
 a.c{display:block;text-decoration:none;color:#fff;border-radius:20px;padding:26px 22px;margin-bottom:16px;font-weight:700;font-size:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 a.c span{display:block;font-weight:400;font-size:.95rem;opacity:.9;margin-top:4px}
 a.h{background:linear-gradient(135deg,#0b2a5b,#1f6feb)}a.m{background:linear-gradient(135deg,#0f5a37,#228a5b);border-bottom:5px solid #e9a3c0}
-</style></head><body><main><h1>ECO</h1><p class="s">Equipo de Coordinación Parroquial · Emaús</p>
-<a class="c h" href="h.html">Hombres<span>Hermandad de Emaús · retiro de hombres</span></a>
-<a class="c m" href="m.html">Mujeres<span>Emaús Mujeres</span></a></main>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body></html>
+</style></head><body><main id="pk" hidden><h1>ECO</h1><p class="s">Equipo de Coordinación Parroquial · Emaús</p>
+<a class="c h" href="h.html" data-l="h">Hombres<span>Hermandad de Emaús · retiro de hombres</span></a>
+<a class="c m" href="m.html" data-l="m">Mujeres<span>Emaús Mujeres</span></a></main>
+<script>
+(function(){var q=location.search,hs=location.hash,s='';
+function go(u){location.replace(u)}
+try{s=localStorage.getItem('ecolado')||''}catch(e){}
+if(/[?&]servidor=/.test(q)){go('h.html'+q+hs);return}
+if(s!=='h'&&s!=='m'){s='';try{var h=!!localStorage.getItem('eco:uid'),m=!!localStorage.getItem('ecom:uid');if(h&&!m)s='h';else if(m&&!h)s='m'}catch(e){}}
+if(s){go((s==='h'?'h.html':'m.html')+q+hs);return}
+document.getElementById('pk').hidden=false;
+document.querySelectorAll('a.c').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('ecolado',a.getAttribute('data-l'))}catch(e){}})});
+})();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script></body></html>
